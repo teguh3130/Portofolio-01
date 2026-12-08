@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio Teguh Dwi Santoso — Pelajar SMK Rekayasa Perangkat Lunak (RPL) & Software Developer yang berfokus pada Web, Mobile, IoT, dan Game Development."
+    />
+    <title>Teguh Dwi Santoso | Software Developer Portfolio</title>
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('portfolio-theme-mode') || 'dark';
+          var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved = pref === 'auto' ? (systemDark ? 'dark' : 'light') : pref;
+          if (resolved !== 'light' && resolved !== 'dark') resolved = 'dark';
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.style.colorScheme = resolved;
+          document.documentElement.classList.add(resolved);
+          var lang = localStorage.getItem('portfolio-language');
+          if (lang === 'en' || lang === 'id') {
+            document.documentElement.lang = lang;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="antialiased selection:bg-[#38BDF8]/30">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

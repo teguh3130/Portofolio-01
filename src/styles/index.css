@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root,
+[data-theme='dark'] {
+  --space-bg: #050816;
+  --space-surface: #0B1120;
+  --space-surface-muted: rgba(5, 8, 22, 0.72);
+  --space-surface-soft: rgba(11, 17, 32, 0.75);
+  --space-text-primary: #F8FAFC;
+  --space-text-secondary: #94A3B8;
+  --space-accent-primary: #2563EB;
+  --space-accent-electric: #3B82F6;
+  --space-accent-cyan: #38BDF8;
+  --space-border: rgba(59, 130, 246, 0.22);
+  --space-border-strong: rgba(56, 189, 248, 0.42);
+  --space-card-bg: linear-gradient(145deg, rgba(11, 17, 32, 0.8), rgba(5, 8, 22, 0.9));
+  --space-card-shadow: 0 8px 32px rgba(2, 6, 23, 0.55);
+  --space-nav-bg: rgba(11, 17, 32, 0.74);
+  --space-nav-shadow: 0 10px 30px rgba(2, 6, 23, 0.6), inset 0 1px 0 rgba(248, 250, 252, 0.06);
+  --space-modal-backdrop: rgba(2, 6, 23, 0.82);
+  --space-track-bg: #1E293B;
+  --space-pill-bg: rgba(37, 99, 235, 0.16);
+  --space-scrollbar-track: #050816;
+}
+
+[data-theme='light'] {
+  --space-bg: #EEF4FF;
+  --space-surface: #FFFFFF;
+  --space-surface-muted: rgba(241, 245, 249, 0.86);
+  --space-surface-soft: rgba(255, 255, 255, 0.85);
+  --space-text-primary: #0F172A;
+  --space-text-secondary: #475569;
+  --space-accent-primary: #2563EB;
+  --space-accent-electric: #1D4ED8;
+  --space-accent-cyan: #0284C7;
+  --space-border: rgba(37, 99, 235, 0.16);
+  --space-border-strong: rgba(2, 132, 199, 0.45);
+  --space-card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(241, 245, 249, 0.92));
+  --space-card-shadow: 0 10px 30px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(37, 99, 235, 0.08);
+  --space-nav-bg: rgba(255, 255, 255, 0.82);
+  --space-nav-shadow: 0 10px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --space-modal-backdrop: rgba(15, 23, 42, 0.52);
+  --space-track-bg: #CBD5E1;
+  --space-pill-bg: rgba(37, 99, 235, 0.1);
+  --space-scrollbar-track: #E2E8F0;
+}
+
+@layer base {
+  html {
+    background-color: var(--space-bg);
+    color: var(--space-text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--space-bg);
+    color: var(--space-text-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--space-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(2, 132, 199, 0.55);
+}
+
+/* Glassmorphism & Space Surface Utilities */
+.space-card {
+  background: var(--space-card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--space-border);
+  box-shadow: var(--space-card-shadow);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.space-card-hover {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.32s ease,
+              box-shadow 0.32s ease,
+              background 0.3s ease;
+}
+
+.space-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: var(--space-border-strong);
+  box-shadow: 0 14px 40px rgba(37, 99, 235, 0.16), 0 0 24px rgba(56, 189, 248, 0.1);
+}
+
+.nav-pill-glass {
+  background: var(--space-nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--space-border);
+  box-shadow: var(--space-nav-shadow);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glow-blue {
+  box-shadow: 0 0 24px rgba(37, 99, 235, 0.32);
+}
+
+/* Floating & Subtle Orbital Animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes lanyardSway {
+  0%, 100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-lanyard-sway {
+  transform-origin: top center;
+  animation: lanyardSway 5.5s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 4s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 24s linear infinite;
+}
+
+/* Scroll Reveal */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body,
+  .space-card,
+  .nav-pill-glass {
+    transition: none !important;
+  }
+
+  .animate-float-slow,
+  .animate-lanyard-sway,
+  .animate-pulse-soft,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .space-card-hover:hover {
+    transform: none;
+  }
+}

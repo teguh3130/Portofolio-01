@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV — Teguh Dwi Santoso</title>
+    <style>
+      :root {
+        --ink: #0f172a;
+        --muted: #475569;
+        --accent: #2563eb;
+        --border: #cbd5e1;
+        --surface: #f8fafc;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+        color: var(--ink);
+        background: #e2e8f0;
+        margin: 0;
+        padding: 32px 16px;
+        line-height: 1.55;
+      }
+
+      .toolbar {
+        max-width: 210mm;
+        margin: 0 auto 16px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .print-btn {
+        background: var(--accent);
+        color: #ffffff;
+        border: none;
+        border-radius: 9999px;
+        padding: 10px 18px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .print-btn:hover {
+        background: #1d4ed8;
+      }
+
+      .sheet {
+        max-width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto;
+        background: #ffffff;
+        padding: 18mm 18mm;
+        border-radius: 8px;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+      }
+
+      header {
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+      }
+
+      h1 {
+        margin: 0 0 4px;
+        font-size: 1.85rem;
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        color: var(--accent);
+        font-weight: 600;
+        margin: 0 0 6px;
+        font-size: 1rem;
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin: 0;
+      }
+
+      section {
+        margin-bottom: 13px;
+        break-inside: avoid;
+      }
+
+      h2 {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 4px;
+        margin: 0 0 8px;
+        font-size: 0.98rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+      }
+
+      p {
+        margin: 0 0 6px;
+        font-size: 0.92rem;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      li {
+        margin-bottom: 5px;
+        font-size: 0.91rem;
+      }
+
+      .tech-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 12px 14px;
+        font-size: 0.9rem;
+      }
+
+      @page {
+        size: A4 portrait;
+        margin: 14mm 15mm;
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+          padding: 0;
+        }
+
+        .no-print {
+          display: none !important;
+        }
+
+        .sheet {
+          max-width: none;
+          min-height: auto;
+          margin: 0;
+          padding: 0;
+          border-radius: 0;
+          box-shadow: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .sheet {
+          padding: 20px;
+          min-height: auto;
+        }
+
+        .tech-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar no-print">
+      <button type="button" class="print-btn" onclick="window.print()">
+        Print / Save PDF (A4)
+      </button>
+    </div>
+
+    <main class="sheet">
+      <header>
+        <h1>Teguh Dwi Santoso</h1>
+        <p class="subtitle">Software Developer • Vocational High School Student in Software Engineering (RPL)</p>
+        <p class="meta">
+          Indonesia • Email: teguhdwi3581@gmail.com • GitHub: github.com/teguh3130
+        </p>
+      </header>
+
+      <section>
+        <h2>Profile Summary</h2>
+        <p>
+          A Software Engineering (RPL) vocational high school student interested in software
+          engineering, web development, mobile development, Internet of Things (IoT), and game
+          development. Focused on learning through hands-on experimentation and building real-world projects.
+        </p>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <p><strong>SMK — Software Engineering (RPL)</strong></p>
+        <p class="meta">Active Student • Software Engineering &amp; Application Development</p>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <ul>
+          <li>
+            <strong>Internship — PUI KEKAL, Institut Teknologi Sepuluh Nopember (ITS)</strong><br />
+            Developed and managed the AIS website and built assigned web applications.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Selected Projects</h2>
+        <ul>
+          <li>
+            <strong>Habit RPG</strong> — A habit tracking and learning management app designed with
+            RPG gamification. <em>(React, TypeScript, Node.js, PostgreSQL, Expo)</em>
+          </li>
+          <li>
+            <strong>Sistem Pengawas Tanaman</strong> — An IoT-based plant monitoring system for
+            tracking environmental conditions and soil moisture.
+            <em>(ESP32, React, Firebase, DHT11, BH1750)</em>
+          </li>
+          <li>
+            <strong>Sang Knight</strong> — A 2D RPG game project built with a top-down perspective.
+            <em>(Godot Engine, GDScript)</em>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Certificates &amp; Achievements</h2>
+        <ul>
+          <li>
+            <strong>2nd Place — ISSIC 2026 (Team Leader, FloraTech)</strong>, Junior Smart IoT
+            Innovations for Real-World Solutions — Universitas Negeri Malang (2026).
+          </li>
+          <li>
+            <strong>Data Science Implementation with Microsoft Fabric</strong> — Dicoding Indonesia
+            (ID: 2VX3088DQXYQ, 2026).
+          </li>
+          <li>
+            <strong>UI/UX Design Competition Participant — Himasi IT Competition (HITC)</strong> —
+            HIMASI FST Unipdu Jombang (2025).
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Technologies</h2>
+        <div class="tech-grid">
+          <div><strong>Frontend:</strong> HTML, CSS, JavaScript, TypeScript, React</div>
+          <div><strong>Backend:</strong> Node.js, Laravel, PHP, REST API</div>
+          <div><strong>Database:</strong> PostgreSQL, Firebase</div>
+          <div><strong>Tools &amp; Others:</strong> Git, GitHub, MapLibre, Godot, ESP32</div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
